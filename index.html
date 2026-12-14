@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#03040b">
+
+    <title>Alok Chaudhary | 3D Cyber City Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js import map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js"
+        }
+    }
+    </script>
+
+    <!-- GSAP animations -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Loading screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">NEBULA<span>.</span></div>
+            <div class="loader-line">
+                <div class="loader-progress"></div>
+            </div>
+            <p>INITIALIZING CYBER WORLD...</p>
+        </div>
+    </div>
+
+    <!-- 3D city canvas -->
+    <canvas id="world-canvas"></canvas>
+
+    <!-- Screen overlay effects -->
+    <div class="screen-effects">
+        <div class="scanlines"></div>
+        <div class="screen-vignette"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="main-header">
+
+        <a href="#home" class="brand">ALOK<span>.</span></a>
+
+        <nav class="navigation" id="navigation">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <a href="#contact" class="header-contact">
+            LET'S TALK <span>↗</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Left side status -->
+    <div class="side-status">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE
+    </div>
+
+    <main>
+
+        <!-- HOME SECTION -->
+        <section class="hero-section scene-section" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <span></span>
+                    SOFTWARE DEVELOPER TRAINEE
+                </div>
+
+                <p class="hero-intro">WELCOME TO MY DIGITAL UNIVERSE</p>
+
+                <h1>
+                    ALOK
+                    <span>CHAUDHARY</span>
+                </h1>
+
+                <div class="hero-role">
+                    <span class="role-line"></span>
+                    FULL STACK DEVELOPER
+                </div>
+
+                <p class="hero-description">
+                    Building digital experiences through creative design,
+                    modern technologies and powerful web development.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projects" class="primary-button">
+                        EXPLORE MY WORK <span>↗</span>
+                    </a>
+
+                    <a href="pdf/Alok_Chaudhary_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                        class="secondary-button">
+                        DOWNLOAD RESUME ↓
+                    </a>
+
+                </div>
+
+                <div class="hero-socials">
+                    <a href="https://github.com/alokchaudhary7307983-create" target="_blank"
+                        rel="noopener noreferrer">GITHUB ↗</a>
+
+                    <a href="https://www.linkedin.com/in/alok-chaudhary-2a13b9383" target="_blank"
+                        rel="noopener noreferrer">LINKEDIN ↗</a>
+                </div>
+
+            </div>
+
+            <!-- HOME PROFILE PHOTO -->
+            <div class="hero-visual">
+
+                <!-- Outer holographic frame -->
+                <div class="hero-photo-frame">
+
+                    <div class="hero-frame-top">
+                        <span>IDENTITY / 001</span>
+                        <span class="hero-frame-status">● ONLINE</span>
+                    </div>
+
+                    <!-- Original profile photo -->
+                    <div class="hero-photo-inner">
+                        <img src="images/alok.jpeg" alt="Alok Chaudhary - Software Developer" class="hero-portrait"
+                            fetchpriority="high">
+
+                        <!-- Photo overlay effects -->
+                        <div class="hero-photo-overlay"></div>
+                        <div class="hero-photo-scan"></div>
+                    </div>
+
+                    <div class="hero-frame-bottom">
+                        <span>ALOK CHAUDHARY</span>
+                        <span>DEVELOPER PROFILE</span>
+                    </div>
+
+                </div>
+
+                <!-- Floating information panels -->
+                <div class="hero-floating-card hero-card-one">
+                    <span class="floating-card-icon">⌘</span>
+                    <div>
+                        <strong>DEVELOPER</strong>
+                        <small>CREATIVE MIND</small>
+                    </div>
+                </div>
+
+                <div class="hero-floating-card hero-card-two">
+                    <span class="floating-card-icon">✦</span>
+                    <div>
+                        <strong>BUILDING</strong>
+                        <small>DIGITAL FUTURE</small>
+                    </div>
+                </div>
+
+                <!-- Decorative orbit elements -->
+                <div class="hero-orbit hero-orbit-one"></div>
+                <div class="hero-orbit hero-orbit-two"></div>
+
+            </div>
+
+            <div class="hero-coordinate">
+                <span>LAT 27.0000°</span>
+                <span>LONG 82.0000°</span>
+                <span>EARTH / INDIA</span>
+            </div>
+
+            <div class="scroll-indicator">
+                <span class="scroll-mouse"></span>
+                SCROLL TO EXPLORE
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section scene-section" id="about">
+
+            <div class="section-container">
+
+                <div class="section-label">01 / IDENTITY</div>
+
+                <div class="section-heading">
+                    <p>DISCOVER THE PERSON BEHIND THE CODE</p>
+                    <h2>ABOUT <span>ME.</span></h2>
+                </div>
+
+                <div class="about-layout">
+
+                    <div class="profile-frame">
+                        <div class="profile-frame-border">
+                            <img src="images/alok.jpeg" alt="Alok Chaudhary">
+                        </div>
+
+                        <div class="profile-caption">
+                            <span>IDENTITY VERIFIED</span>
+                            <span>ALOK.CHAUDHARY</span>
+                        </div>
+                    </div>
+
+                    <div class="about-information">
+
+                        <h3>
+                            Turning Ideas Into
+                            <span>Digital Reality.</span>
+                        </h3>
+
+                        <p>
+                            I am a BCA graduate and Software Developer Trainee
+                            interested in building modern web applications
+                            and practical software solutions.
+                        </p>
+
+                        <p>
+                            I enjoy working across frontend and backend
+                            technologies, learning new tools and developing
+                            projects that solve real-world problems.
+                        </p>
+
+                        <div class="about-stats">
+                            <div>
+                                <strong>03+</strong>
+                                <span>PROJECTS</span>
+                            </div>
+
+                            <div>
+                                <strong>BCA</strong>
+                                <span>GRADUATE</span>
+                            </div>
+
+                            <div>
+                                <strong>2026</strong>
+                                <span>GRADUATION</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section class="skills-section scene-section" id="skills">
+
+            <div class="section-container">
+
+                <div class="section-label">02 / TECHNOLOGY</div>
+
+                <div class="section-heading">
+                    <p>TOOLS THAT POWER MY DEVELOPMENT</p>
+                    <h2>MY <span>ARSENAL.</span></h2>
+                </div>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <span class="skill-number">01</span>
+                        <div class="skill-icon">⌘</div>
+                        <h3>FRONTEND</h3>
+                        <p>HTML5 · CSS3 · JavaScript</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-number">02</span>
+                        <div class="skill-icon">⚙</div>
+                        <h3>BACKEND</h3>
+                        <p>C# · ASP.NET Core · MVC</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-number">03</span>
+                        <div class="skill-icon">◈</div>
+                        <h3>DATABASE</h3>
+                        <p>SQL · SQLite · Django ORM</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-number">04</span>
+                        <div class="skill-icon">⌬</div>
+                        <h3>PROGRAMMING</h3>
+                        <p>Python · Django</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-number">05</span>
+                        <div class="skill-icon">◎</div>
+                        <h3>DATA SCIENCE</h3>
+                        <p>NumPy · Pandas · Basic ML</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-number">06</span>
+                        <div class="skill-icon">⟁</div>
+                        <h3>TOOLS</h3>
+                        <p>Git · GitHub · VS Code</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="projects-section scene-section" id="projects">
+
+            <div class="section-container">
+
+                <div class="section-label">03 / SELECTED WORK</div>
+
+                <div class="section-heading">
+                    <p>EXPERIMENTS, IDEAS AND REAL APPLICATIONS</p>
+                    <h2>MY <span>PROJECTS.</span></h2>
+                </div>
+
+                <div class="projects-grid">
+
+                    <article class="project-card">
+
+                        <div class="project-image">
+                            <img src="images/College-Management-System.jpeg" alt="College Management ERP">
+                            <span class="project-index">PROJECT 01</span>
+                        </div>
+
+                        <div class="project-details">
+                            <div class="project-category">WEB APPLICATION</div>
+                            <h3>College Management ERP</h3>
+                            <p>
+                                A Django-based college management system
+                                for managing students, faculty, courses,
+                                payments and notices.
+                            </p>
+                            <div class="project-tech">
+                                PYTHON · DJANGO · SQLITE · HTML · CSS
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <article class="project-card">
+
+                        <div class="project-image">
+                            <img src="images/house-price-prediction.jpeg" alt="House Price Prediction">
+                            <span class="project-index">PROJECT 02</span>
+                        </div>
+
+                        <div class="project-details">
+                            <div class="project-category">MACHINE LEARNING</div>
+                            <h3>House Price Prediction</h3>
+                            <p>
+                                A machine learning project using data
+                                preprocessing and Linear Regression
+                                to estimate house prices.
+                            </p>
+                            <div class="project-tech">
+                                PYTHON · PANDAS · NUMPY · FLASK
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <article class="project-card">
+
+                        <div class="project-image">
+                            <img src="images/Pharmacy_Management_System.png" alt="Pharmacy Management System">
+                            <span class="project-index">PROJECT 03</span>
+                        </div>
+
+                        <div class="project-details">
+                            <div class="project-category">MANAGEMENT SYSTEM</div>
+                            <h3>Pharmacy Management</h3>
+                            <p>
+                                A Python-based pharmacy application
+                                for inventory, sales, billing and
+                                expiry management.
+                            </p>
+                            <div class="project-tech">
+                                PYTHON · CSV · INVENTORY · BILLING
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXPERIENCE SECTION -->
+        <section class="experience-section scene-section" id="experience">
+
+            <div class="section-container">
+
+                <div class="section-label">04 / PROFESSIONAL JOURNEY</div>
+
+                <div class="section-heading">
+                    <p>MY JOURNEY INTO THE SOFTWARE INDUSTRY</p>
+                    <h2>EXPERIENCE<span>.</span></h2>
+                </div>
+
+                <div class="experience-card">
+
+                    <div class="experience-date">DEC 2026 — PRESENT</div>
+
+                    <div class="experience-main">
+                        <div class="experience-indicator"></div>
+
+                        <h3>Software Developer Trainee</h3>
+                        <h4>Aegisgrid Technologies Pvt. Ltd.</h4>
+
+                        <p>NOIDA, UTTAR PRADESH</p>
+
+                        <div class="experience-description">
+                            Working as a trainee in the IT department,
+                            developing technical knowledge and learning
+                            software development practices.
+                        </div>
+
+                        <div class="project-tech">
+                            C# · .NET · ASP.NET CORE · SOFTWARE DEVELOPMENT
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCATION SECTION -->
+        <section class="education-section scene-section" id="education">
+
+            <div class="section-container">
+
+                <div class="section-label">05 / ACADEMIC BACKGROUND</div>
+
+                <div class="section-heading">
+                    <p>KNOWLEDGE BUILDS THE FOUNDATION</p>
+                    <h2>EDUCATION<span>.</span></h2>
+                </div>
+
+                <div class="education-card">
+
+                    <span class="education-year">2023 — 2026</span>
+
+                    <h3>Bachelor of Computer Applications</h3>
+                    <h4>MLK PG College, Balrampur</h4>
+                    <p>Siddharth University</p>
+
+                    <div class="education-score">
+                        <strong>6.80 / 10</strong>
+                        <span>CGPA · FIRST DIVISION</span>
+                    </div>
+
+                </div>
+
+                <div class="education-card secondary-education">
+
+                    <span class="education-year">COMPLETED 2023</span>
+
+                    <h3>Advanced Diploma in Computer Applications</h3>
+                    <h4>ADCA</h4>
+
+                    <div class="education-score">
+                        <strong>83.24%</strong>
+                        <span>FINAL SCORE</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section scene-section" id="contact">
+
+            <div class="section-container">
+
+                <div class="section-label">06 / ESTABLISH CONNECTION</div>
+
+                <div class="contact-content">
+
+                    <p>HAVE AN IDEA? LET'S BUILD SOMETHING.</p>
+
+                    <h2>
+                        LET'S CREATE
+                        <span>THE FUTURE.</span>
+                    </h2>
+
+                    <a href="mailto:alokchaudhary7307983@gmail.com" class="primary-button contact-button">
+                        CONTACT ME <span>↗</span>
+                    </a>
+
+                    <div class="contact-links">
+
+                        <a href="mailto:alokchaudhary7307983@gmail.com">EMAIL</a>
+
+                        <a href="https://github.com/alokchaudhary7307983-create" target="_blank"
+                            rel="noopener noreferrer">GITHUB</a>
+
+                        <a href="https://www.linkedin.com/in/alok-chaudhary-2a13b9383" target="_blank"
+                            rel="noopener noreferrer">LINKEDIN</a>
+
+                    </div>
+
+                </div>
+
+                <footer class="site-footer">
+                    <span>© 2026 ALOK CHAUDHARY</span>
+                    <span>DESIGNED IN THE DIGITAL UNIVERSE</span>
+                    <a href="#home">BACK TO TOP ↑</a>
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Main JavaScript -->
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
